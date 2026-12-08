@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub">Protocols with no token yet, ranked by what their launch would be worth</p>
+    </div>
+  </div>
+  <div class="snapshot" id="snapshotMeta"></div>
+</header>
+
+<section class="stats" id="stats"></section>
+
+<section class="panel model">
+  <h2>How the implied value is built</h2>
+  <p>Every number on this board comes from the sealed DefiLlama snapshot itself — no outside data, no hardcoded names.
+  For each category, the radar takes the median market-cap-to-TVL ratio of the protocols in that category whose token
+  <em>already trades</em>, then prices a pre-token protocol the way the market priced those launches:</p>
+  <p class="formula">implied value = TVL × category multiple × momentum (7-day TVL change) × maturity (time run with no token) × chain breadth</p>
+  <p>Momentum moves the value between 0.80× and 1.30×, maturity between 0.85× and 1.15×, breadth adds up to 15% for
+  multi-chain protocols. The board carries all 40 watchlist protocols (TVL at or above $50M, no token, not a wrapped,
+  staked or bridged product) and fills to 200 rows with the strongest pre-token protocols below that floor — the floor
+  is where the house's reading started, not where this radar stops.</p>
+  <div id="multiples" class="multiples"></div>
+</section>
+
+<section class="controls panel">
+  <label>Search <input id="q" type="search" placeholder="protocol name"></label>
+  <label>Category <select id="cat"></select></label>
+  <label>Chain <select id="chain"></select></label>
+  <label>Confidence <select id="conf">
+    <option value="">All</option><option>High</option><option>Medium</option><option>Speculative</option>
+  </select></label>
+  <label>Sort <select id="sort">
+    <option value="rank">Implied value</option>
+    <option value="tvl">TVL</option>
+    <option value="growth">7-day growth</option>
+    <option value="age">Longest tokenless run</option>
+  </select></label>
+  <label class="check"><input id="watchOnly" type="checkbox"> Watchlist only</label>
+  <span id="shown" class="shown"></span>
+</section>
+
+<main class="layout">
+  <section class="panel board">
+    <table>
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">Implied value</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Multiple</th>
+        <th>Confidence</th><th class="num">Farm capital</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <button id="more" class="more">Show more</button>
+  </section>
+  <aside class="panel detail" id="detail"></aside>
+</main>
+
+<section class="panel trading">
+  <h2>Already trades — kept off the board on purpose</h2>
+  <p>These protocols' tokens exist, so they are not launch candidates. They are the measuring stick: their
+  market-cap-to-TVL ratios set the category multiples above. The board separates the two groups instead of mixing them.</p>
+  <table>
+    <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th><th class="num">Market cap</th><th class="num">Mcap / TVL</th></tr></thead>
+    <tbody id="tradingRows"></tbody>
+  </table>
+</section>
+
+<footer>
+  <p>Built from the sealed snapshot named above. Implied values are this radar's model output, not a prediction that a
+  token will launch or a promise of profit. Farming costs capital and carries smart-contract and market risk; farm
+  with money you can leave in place for the full period each plan states.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
